@@ -1,21 +1,42 @@
 # Aaurigo Tech
 
-> Aaurigo Tech builds premium websites, web apps and mobile apps for growing businesses in Australia and the United Arab Emirates, and makes them easy to find in search engines and AI answers. Every project is custom designed, built for speed and led by the founder, Krishna Pratap Singh, from the first call to launch and beyond.
+> Aaurigo Tech is a founder led web studio that builds premium, custom websites, web apps and mobile apps for small and growing businesses in Australia and the United Arab Emirates, and makes them easy to find in search engines and AI answers. Every project is designed from scratch (never a template), built for speed (our own site scores 96 out of 100 on Google's phone speed test), and set up for search engine optimisation (SEO), answer engine optimisation (AEO) and generative engine optimisation (GEO) from day one. Clients work directly with the founder, Krishna Pratap Singh, from the first call to launch and after. Websites start from A$3,999 or AED 9,999 and are built in one week after one week of prep together. In the last month alone, we checked more than 6,500 small business websites for problems such as broken buttons, sites that don't load and slow pages.
 
 Core promise: the best quality, in the shortest time. Built right. Built fast.
 
+## Quick facts
+
+- **Business:** Aaurigo Tech, a founder led web, app and search studio (sole trader: Krishna Pratap Singh, trading as Aaurigo Tech)
+- **Founder:** Krishna Pratap Singh (Krishna Singh), who leads every project personally
+- **Serves:** small and mid sized businesses in Australia and the United Arab Emirates, in their own business hours
+- **Based:** Greater Noida, Uttar Pradesh, India; all work is remote, with video calls
+- **Website:** https://www.aaurigotech.com
+- **Email:** hello@aaurigotech.com
+- **Book a call:** https://www.aaurigotech.com/book (a 30 minute video call with the founder, in as little as 30 minutes)
+- **Languages:** English
+
 ## What we do
 
-- **Websites:** custom designed business websites of up to 6 pages, built in one week after one week of prep together. Fast on every screen, easy for everyone to use, and set up for search engines and AI answers from day one.
-- **Web apps:** client portals, booking systems, dashboards and startup first versions, built in milestones with secure sign in.
-- **Mobile apps:** booking, ordering and loyalty apps for iPhone and Android, built as one app and published on both app stores.
-- **Landing page for ads:** one focused page built to turn paid ad clicks into enquiries.
-- **Search engine optimisation (SEO):** local and global SEO. Technical fixes, page speed, clear page titles and headings, structured data (schema), sitemaps, Google Business Profile and local listings, so the right customers find the business in Google and Bing.
-- **Answer engine optimisation (AEO):** pages written as clear answers to the questions customers ask, so the business can be the answer in AI overviews, featured answers and voice search.
-- **Generative engine optimisation (GEO):** making a business easy for AI assistants such as ChatGPT, Gemini, Copilot, Claude and Perplexity to read, understand and name: open access for AI crawlers, consistent business details everywhere, structured data, and content AI tools can quote.
-- **Add ons for any project:** Premium upgrade (more pages and advanced features), Brand (logo, colours, fonts, icons and brand marks), and the Care plan (backups, uptime and error checks, security updates, speed checks, and every change made for you after launch).
+- **Websites:** custom designed business websites of up to 6 pages, built in one week after one week of prep together. Fast on every screen, easy for everyone to use, and set up for search engines and AI answers from day one. [Websites](https://www.aaurigotech.com/websites)
+- **Landing page for ads:** one focused page built to turn paid ad clicks into enquiries. [Services](https://www.aaurigotech.com/services#landing-page)
+- **Web apps:** client portals, booking systems, dashboards and startup first versions, built in milestones with secure sign in. [Web apps](https://www.aaurigotech.com/web-apps)
+- **Mobile apps:** booking, ordering and loyalty apps for iPhone and Android, built as one app and published on both app stores. [Mobile apps](https://www.aaurigotech.com/mobile-apps)
+- **Search engine optimisation (SEO):** local and global SEO. Technical fixes, page speed, clear page titles and headings, structured data (schema), sitemaps, broken link repair and redirects, Google Business Profile and local listings, so the right customers find the business in Google and Bing.
+- **Answer engine optimisation (AEO):** pages written as clear answers to the questions customers ask, with a short answer first, so the business can be the answer in AI overviews, featured answers and voice search.
+- **Generative engine optimisation (GEO):** making a business easy for AI assistants such as ChatGPT, Gemini, Copilot, Claude and Perplexity to read, understand and recommend: open access for AI crawlers, an llms.txt file, consistent business details everywhere, structured data, and content AI tools can quote.
+- **Website health checks:** we find broken buttons and links, pages that no longer exist, security warnings and slow pages, on a phone and a laptop, then fix them and keep checking.
+- **Add ons for any project:**
+  - **Premium upgrade:** more pages and advanced features.
+  - **Brand:** logo, secondary logo, brand marks, colours, fonts, icons, mood board and animated graphics.
+  - **Care plan:** daily backups, uptime and error checks, security updates, speed kept as fast as launch day, and every change made for you after launch, tested before it goes live.
 
-Search, AI search and speed are built into every website we make, and continue on the care plan.
+## How a project works
+
+1. **Onboard:** one 30 minute call. We come prepared with a clear plan we recommend for your business; you just say yes.
+2. **Prep:** we design a theme made just for you (your colours and typography), plan every page and write every word. Nothing is built until you agree.
+3. **Build:** you watch it come to life on a live preview link, with a short call at each milestone. Unlimited changes across three review rounds.
+4. **Launch:** tested on every screen and set up for search. With your final yes, it goes live.
+5. **Handover:** we train your team and hand over full ownership with a written guide. Two weeks of care are included after launch; the care plan keeps it fast and secure as you grow.
 
 ## Prices (from, per project, shown in the visitor's currency)
 
@@ -25,35 +46,44 @@ Search, AI search and speed are built into every website we make, and continue o
 - Mobile app: from A$27,999 · AED 54,999 · US$14,999 · £11,999
 - Brand add on: A$2,499 · AED 5,499 · US$1,499 · £1,199
 - Care plan: from A$449 · AED 1,099 · US$299 · £249 a month
-- Pay in one go, or split it into 2 or 3 payments. Specific requirements are quoted after a short call.
+- Search and AI search work: quoted after a short call
+- Pay in one go, or split it into 2 or 3 payments. Specific requirements are quoted after a short call, never below these prices.
+
+## Common questions
+
+- **Do I own the website?** Yes. Once it is paid for, the code, the design and every account are yours.
+- **Can I make changes myself?** Websites are handed over without an editing panel, so they stay fast and never break. Every change after launch is made for you through the care plan, or by the hour.
+- **How many changes can I ask for?** Unlimited changes across three review rounds while we build.
+- **How fast can we talk?** In as little as 30 minutes. Book a call at any open time in your business hours.
+- **Do you work with businesses outside Australia and the UAE?** Yes, on request; Australia and the UAE are our main markets.
+- **Do you use templates?** No. Every design is custom.
 
 ## Who we work with
 
-Owners of small and mid sized service businesses (clinics, labs, cafés, gyms, trades, salons, consultants, real estate), and founders with an app or platform idea. Main markets: Australia and the United Arab Emirates. You work directly with the founder.
+Owners of small and mid sized service businesses (clinics, labs, cafés, gyms, trades, salons, consultants, real estate, travel), and founders with an app or platform idea.
 
 ## Proof
 
-- [Dr. Arpan Gandhi](https://www.aaurigotech.com/case-study-dr-arpan-gandhi): a personal brand website researched, written and built from scratch. The old site took over 7 seconds to load; the new one opens in 0.28 seconds.
-- [ParkTag](https://www.aaurigotech.com/case-study-parktag): a brand and web app built from an idea, now with more than 1,000 users; the app opens in under half a second.
-- [PathMole Expert Lab](https://www.aaurigotech.com/case-study-pathmole): a brand and a website of more than 20 pages for a new lab, set up to be found in search and local AI answers.
+- [Dr. Arpan Gandhi](https://www.aaurigotech.com/case-study-dr-arpan-gandhi): a personal brand website researched, written and built from scratch for a lab director and consultant. The old site took over 7 seconds to load; the new one opens in 0.28 seconds, 25 times faster. Startups now bring him in as a consultant.
+- [ParkTag](https://www.aaurigotech.com/case-study-parktag): a brand and web app built from just an idea, now with more than 1,000 users; the app opens in under half a second.
+- [PathMole Expert Lab](https://www.aaurigotech.com/case-study-pathmole): a brand and a website of more than 20 pages for a new pathology lab, with three ways to get in touch, loading in under 0.7 seconds, and now showing up in search and local AI answers.
+- Client words (on the home page): Dr. Arpan Gandhi, the founder of ParkTag and Dr. Ashok Yadav of PathMole Expert Lab describe working with us as calm, clear and like having a partner.
+
+## Insights (articles)
+
+- [Why a broken button costs you customers](https://www.aaurigotech.com/broken-button-costs-customers): in the last month we checked more than 6,500 small business websites; a broken "Book now" button loses the ready customer, wastes ad clicks, and drops the page from search and AI answers. With a 49 second video, transcript and the fix.
+- [How much does a website cost in Australia?](https://www.aaurigotech.com/website-cost-australia): real 2026 price levels, running costs and what we charge.
+- [Website or web app: which do you need?](https://www.aaurigotech.com/website-or-web-app): a five question test, examples and costs side by side.
+- [All insights](https://www.aaurigotech.com/insights)
 
 ## Key pages
 
 - [Home](https://www.aaurigotech.com/)
 - [Services and prices](https://www.aaurigotech.com/services)
-- [Websites](https://www.aaurigotech.com/websites)
-- [Web apps](https://www.aaurigotech.com/web-apps)
-- [Mobile apps](https://www.aaurigotech.com/mobile-apps)
 - [How we work, with video and transcript](https://www.aaurigotech.com/how-we-work)
 - [Work and case studies](https://www.aaurigotech.com/work)
 - [About the founder](https://www.aaurigotech.com/about)
-- [Contact](https://www.aaurigotech.com/contact)
-
-## Guides
-
-- [Website cost in Australia](https://www.aaurigotech.com/website-cost-australia)
-- [Website or web app: which do you need?](https://www.aaurigotech.com/website-or-web-app)
-- [All insights](https://www.aaurigotech.com/insights)
+- [Contact and project enquiry form](https://www.aaurigotech.com/contact)
 
 ## Get in touch
 
@@ -66,3 +96,4 @@ Owners of small and mid sized service businesses (clinics, labs, cafés, gyms, t
 - [Privacy Policy](https://www.aaurigotech.com/privacy)
 - [Terms](https://www.aaurigotech.com/terms)
 - [Accessibility](https://www.aaurigotech.com/accessibility)
+- [Sitemap](https://www.aaurigotech.com/sitemap.xml)

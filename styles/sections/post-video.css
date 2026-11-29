@@ -5,3 +5,15 @@
 .post-video figcaption { margin-top: .75rem; font-size: var(--text-sm); color: var(--muted); }
 .legal-body .post-transcript { max-width: 42rem; color: var(--muted-deep); }
 @media (max-width: 40rem) { .post-video { max-width: 100%; } }
+
+/* 2026-11-30 (Krishna: the short answer and the video side by side): two columns from 55rem up, the video on the
+   right at phone size; stacked on smaller screens. */
+/* 2026-11-30 (Krishna: the video a little bigger): video column 22.5rem (19.5rem, then 15.5rem before); side by side only from 70rem, so the answer never gets too narrow */
+.post-pair { display: grid; grid-template-columns: minmax(0, 1fr) 22.5rem; gap: clamp(1.25rem, 2.5vw, 2rem); align-items: center; margin-bottom: var(--space-md); }
+.post-pair .post-answer { margin: 0; }
+.post-pair .post-video { margin: 0; max-width: none; }
+@media (max-width: 70rem) {   /* was 55rem until 2026-11-30, when the video grew */
+  .post-pair { grid-template-columns: 1fr; }
+  .post-pair .post-video { max-width: 22.5rem; }
+}
+@media (max-width: 40rem) { .post-pair .post-video { max-width: 100%; } }
