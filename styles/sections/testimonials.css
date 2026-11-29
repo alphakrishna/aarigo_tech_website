@@ -9,3 +9,8 @@
 @media (max-width: 55rem) {
   .quotes { grid-template-columns: 1fr; }
 }
+
+/* 2026-11-29 (Krishna: the clients' photos and the ParkTag logo beside each quote): round picture, name above the role. */
+.quote-by { display: flex; align-items: center; gap: .875rem; }
+.quote-avatar { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; background: var(--surface); }
+.quote-by strong { color: var(--ink); font-weight: 600; }
