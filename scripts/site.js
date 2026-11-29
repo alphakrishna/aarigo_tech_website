@@ -750,3 +750,46 @@ function showThanks(form) {
   window.addEventListener("resize", ask);
   update();
 })();
+
+// ---------- Search and AI offer: the hover light follows the pointer (2026-11-30, Krishna: a light glowing effect on hover) ----------
+// Only sets two CSS variables on the card; the light itself is CSS (service-cards.css). Mouse and pen only, nothing on touch.
+document.querySelectorAll(".extra-search").forEach((card) => {
+  card.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  });
+});
+
+// ---------- Hover light on every dark part of the site (2026-11-30, Krishna: the glow everywhere the theme is dark) ----------
+// The page heading bands, the final call to action on inner pages, the black Focus. Build. Grow. band, the About first
+// screen, the featured Websites card and the Handover card on Home, the middle testimonial and the footer.
+// Adds one decorative span per area and moves it with the pointer; nothing on touch screens. Styles in components.css.
+(function () {
+  if (!window.matchMedia || !matchMedia("(hover: hover)").matches) return;
+  // 2026-11-30: .card-grow (the Handover card) taken out: making it "relative" switched on its old deck offset (top in
+  // journey.css) and pushed it behind the video on desktop. Was: [..., ".bookmark:nth-child(2) .tag", ".card-grow", ...]
+  const HOVER_LIGHT = [".intro-glow", ".cta-glow", ".phases", ".about-hero", ".bookmark:nth-child(2) .tag",
+    ".quotes figure:nth-child(2)", ".site-footer"];
+  document.querySelectorAll(HOVER_LIGHT.join(",")).forEach((el) => {
+    if (el.querySelector(":scope > .hover-light")) return;
+    const cs = getComputedStyle(el);
+    if (cs.position === "static") {   // never touches sticky or absolute parts
+      // only when no offset is waiting in the CSS: a static element ignores top/left, a relative one would move
+      if (["top", "right", "bottom", "left"].some((side) => cs[side] !== "auto")) return;
+      el.style.position = "relative";
+    }
+    el.classList.add("has-hover-light");
+    const light = document.createElement("span");
+    light.className = "hover-light";
+    light.setAttribute("aria-hidden", "true");
+    el.prepend(light);
+    el.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+})();

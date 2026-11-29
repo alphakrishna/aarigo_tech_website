@@ -473,11 +473,12 @@
           <article class="extra extra-search" id="search-ai" aria-labelledby="search-ai-title">
             <div class="extra-search-main">
               <div class="extra-head">
+                <p class="search-badge">New · Monthly plan</p> <!-- 2026-11-30 (Krishna: make it feel like a plan or offer) -->
                 <h3 class="extra-name" id="search-ai-title">Search and AI visibility</h3>
                 <p class="extra-price"><span class="label">From</span><span class="extra-amount"><span data-price="search">A$599</span> a month</span></p>
               </div>
               <p class="extra-text">Your website is built ready for search. This is the monthly work that gets you found on search engines and named by AI assistants.</p>
-              <p class="extra-search-start"><span class="label">Start with</span><strong>AI search check, <span data-price="aicheck">A$299</span> one off.</strong> See who AI assistants recommend instead of you, and what to fix.</p>
+              <p class="extra-search-start">Start with an <strong>AI search check, <span data-price="aicheck">A$299</span></strong> one off.</p> <!-- 2026-11-30 (Krishna: one line, it did not fit well); was: [span class="label"]Start with[/span][strong]AI search check, A$299 one off.[/strong] See who AI assistants recommend instead of you, and what to fix. (the full description stays in the schema and llms.txt) -->
             </div>
             <div class="premium-lists premium-lists-two">
               <div>
@@ -503,21 +504,12 @@
             </div>
             <!-- 2026-11-30 (Krishna: at least 50% under Australian agencies, the top tier easy to say yes to): two tiers. Starter is the lists above;
                  Growth stays under A$1,000 a month, against A$1,500 to 3,000 at local agencies (doc/seo/seo-geo-aeo-market-survey-2026-11.md). -->
-            <div class="search-tiers">
-              <div class="search-tier">
-                <p class="search-tier-name">Starter</p>
-                <p class="search-tier-price"><span data-price="search">A$599</span> a month</p>
-                <p class="search-tier-text">Everything above, with 3 articles a month.</p>
-              </div>
-              <div class="search-tier search-tier-up">
-                <p class="search-tier-name">Growth</p>
-                <p class="search-tier-price"><span data-price="searchgrowth">A$999</span> a month</p>
-                <p class="search-tier-text">5 articles, a new service or area page every month, profile posts twice a week, and a monthly strategy call.</p>
-              </div>
-            </div>
+            <!-- 2026-11-30 (Krishna: too much scrolling): the Starter box repeated the price above and the "3 articles" point, so the tiers are one slim Growth line.
+                 Was two boxes: Starter (A$599 a month, everything above, 3 articles a month) and Growth (A$999 a month, 5 articles, a new page every month, posts twice a week and a strategy call). -->
+            <p class="search-growth"><span class="search-growth-name">Growth</span> <strong><span data-price="searchgrowth">A$999</span> a month:</strong> 5 articles, a new page every month, posts twice a week and a strategy call.</p>
             <div class="extra-search-foot">
               <p class="extra-note">Best with a full website. With the care plan, <strong><span data-price="carebundle">A$799</span> a month for both.</strong> No ranking promises, just the work and the results.</p>
-              <a class="btn-link" href="/book" data-book target="_blank" rel="noopener">Book a call about search and AI <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="btn search-cta" href="/book" data-book target="_blank" rel="noopener">Book a call about search and AI <span class="arrow" aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a> <!-- 2026-11-30: a button, was a text link -->
             </div>
           </article>
           <!-- was until 2026-11-30 (Krishna: make this section clean), the detailed card:

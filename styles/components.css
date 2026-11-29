@@ -194,3 +194,16 @@
 }
 @keyframes thanks-in { from { opacity: 0; transform: translateY(1rem) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes thanks-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 2026-11-30 (Krishna: the hover glow on every dark part of the site, like the search offer): a soft champagne light
+   that follows the pointer on dark bands and cards. site.js adds .hover-light (an empty, decorative span) to each one
+   listed in HOVER_LIGHT and sets --mx and --my. The light is blended (screen), so text stays readable; it never catches
+   clicks. Mouse screens only; with reduced motion it appears without the fade. No box-shadow. */
+.hover-light { position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(32rem circle at var(--mx, 50%) var(--my, 0%), var(--glow-warm), transparent 62%);
+  transition: opacity .6s var(--ease-soft); }
+@media (hover: hover) { .has-hover-light:hover > .hover-light { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hover-light { transition: none; } }
+/* 2026-11-30: some cards give every child "position: relative" (for example .tag > *:not(.label) on Home), which made
+   the light take up space and the featured card 17 px taller. This more specific rule keeps it an overlay everywhere. */
+.has-hover-light > span.hover-light { position: absolute; inset: 0; z-index: 0; margin: 0; }

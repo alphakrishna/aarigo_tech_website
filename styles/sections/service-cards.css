@@ -574,3 +574,88 @@ Landing page card vertical (2026-11-12, Krishna: "make this card more vertical, 
 .cards-page .search-tier-up .search-tier-name, .cards-page .search-tier-up .search-tier-price { color: var(--bg); }
 .cards-page .search-tier-up .search-tier-text { color: var(--glow); }
 @media (max-width: 40rem) { .cards-page .search-tiers { grid-template-columns: 1fr; } }
+/* 2026-11-30 (Krishna: the AI search check in one line, the whole card responsive on every screen): a slim pill, the
+   bold part inline; on very narrow phones it may wrap, never overflow. */
+.cards-page .extra-search-start { padding: .75rem 1.125rem; border-radius: var(--radius-control); font-size: var(--text-sm); line-height: 1.5; justify-self: start; }
+.cards-page .extra-search-start strong { display: inline; }
+.cards-page .extra-search-foot .extra-note { flex: 1 1 22rem; }
+.cards-page .extra-search .extra-name { overflow-wrap: anywhere; }
+@media (max-width: 70rem) and (min-width: 55.01rem) {   /* small laptops and tablets in landscape: lists under the text, two columns */
+  .cards-page .extra-search { grid-template-columns: 1fr; }
+}
+/* 2026-11-30 (Krishna: responsive on every screen): on phones the two lists stack, so no word sits alone on a line,
+   and the call link stays one clean piece of text */
+@media (max-width: 30rem) {
+  .cards-page .extra-search .premium-lists-two { grid-template-columns: 1fr; gap: 1.25rem; }
+  .cards-page .extra-search-foot .btn-link { display: inline; line-height: 1.5; }
+}
+
+/* 2026-11-30 (Krishna: too much scrolling, it feels too long): the points become small chips that wrap (no one item per
+   line), the tiers become slim one line rows, less space between parts. Same content, much shorter on phones. */
+.cards-page .extra-search { gap: 1rem clamp(1.5rem, 4vw, 3rem); }
+.cards-page .extra-search .extra-search-main { gap: .75rem; }
+.cards-page .extra-search .premium-lists-two { display: grid; grid-template-columns: 1fr; gap: .875rem; }
+.cards-page .extra-search .premium-for { margin-bottom: .5rem; }
+.cards-page .extra-search .premium-list { display: flex; flex-wrap: wrap; gap: .375rem .375rem; }
+.cards-page .extra-search .premium-list li { padding: .3125rem .75rem; border: 0; border-radius: var(--radius-control); background: var(--bg); font-size: var(--text-sm); line-height: 1.4; }
+.cards-page .extra-search .premium-list li::before { content: none; }
+.cards-page .search-tier { padding: .875rem 1.125rem; gap: .125rem; }
+.cards-page .search-tier-name { font-size: var(--text-md); }
+.cards-page .search-tier-price { font-size: var(--text-sm); }
+.cards-page .extra-search-foot { padding-top: .75rem; }
+@media (max-width: 30rem) {
+  .cards-page .extra-search .premium-lists-two { grid-template-columns: 1fr; gap: .875rem; }
+}
+/* 2026-11-30 (Krishna: too much scrolling): Growth as one slim ink line instead of two tier boxes */
+.cards-page .search-growth { grid-column: 1 / -1; margin: 0; padding: .75rem 1.125rem; border-radius: 1rem; background: var(--ink); color: var(--glow); font-size: var(--text-sm); line-height: 1.55; }
+.cards-page .search-growth strong { color: var(--bg); font-weight: 600; }
+.cards-page .search-growth-name { margin-right: .25rem; font: italic 500 var(--text-md)/1 var(--display); color: var(--bg); }
+
+/* 2026-11-30 (Krishna: make it feel like a plan or offer, not random text; some colour instead of white): the search
+   card becomes the featured offer on ink, with a soft champagne glow (like the black bands), a "New · Monthly plan"
+   badge, a bigger price, champagne chips, the Growth upgrade on pale champagne and a real button. Tokens only. */
+.cards-page .extra-search { position: relative; overflow: hidden; background: var(--ink); color: var(--bg); border: 0;
+  background-image: radial-gradient(circle at 12% 0%, var(--glow-warm), transparent 55%), radial-gradient(circle at 100% 100%, var(--glow-dark), transparent 50%); }
+.cards-page .extra-search .search-badge { margin: 0 0 .5rem; padding: .3125rem .75rem; border-radius: var(--radius-control); background: var(--spark); color: var(--ink); font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; justify-self: start; }
+.cards-page .extra-search .extra-head { gap: .375rem; }
+.cards-page .extra-search .extra-name { color: var(--bg); }
+.cards-page .extra-search .extra-price .label { color: var(--spark); }
+.cards-page .extra-search .extra-amount { font-size: var(--text-fact); font-weight: 600; color: var(--bg); line-height: 1.1; }
+.cards-page .extra-search .extra-head::after { background: var(--glow-dark); }
+.cards-page .extra-search .extra-text { color: var(--glow); }
+.cards-page .extra-search-start { background: var(--glow-dark); color: var(--glow); border: 1px solid var(--glow-warm); }
+.cards-page .extra-search-start strong { color: var(--bg); }
+.cards-page .extra-search .premium-for { color: var(--spark); }
+.cards-page .extra-search .premium-list li { background: var(--glow-dark); color: var(--bg); border: 1px solid var(--glow-warm); }
+.cards-page .search-growth { background: var(--glow); color: var(--ink); }
+.cards-page .search-growth strong, .cards-page .search-growth-name { color: var(--ink); }
+.cards-page .extra-search-foot { border-top-color: var(--glow-dark); }
+.cards-page .extra-search-foot .extra-note { color: var(--glow); }
+.cards-page .extra-search-foot .extra-note strong { color: var(--bg); }
+.cards-page .extra-search .search-cta { background: var(--bg); color: var(--ink); }
+.cards-page .extra-search .search-cta:hover { background: var(--glow); }
+.cards-page .extra-search .extra-head { border-bottom-color: var(--glow-warm); }
+@media (max-width: 30rem) { .cards-page .extra-search .search-cta { width: 100%; justify-content: center; } }
+
+/* 2026-11-30 (Krishna: a light glowing effect on hover over the search offer): a soft champagne light that follows the
+   pointer (--mx, --my set by site.js) and a fine champagne edge, fading in on hover. Mouse screens only; with reduced
+   motion the light appears without the fade. No box-shadow (build convention): the glow is a gradient layer. */
+.cards-page .extra-search::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(28rem circle at var(--mx, 30%) var(--my, 0%), var(--glow-warm), transparent 60%);
+  outline: 1px solid var(--spark); outline-offset: -1px; transition: opacity .5s var(--ease-soft); }
+.cards-page .extra-search > * { position: relative; z-index: 1; }
+@media (hover: hover) {
+  .cards-page .extra-search:hover::after { opacity: 1; }
+  .cards-page .extra-search .premium-list li { transition: border-color .4s var(--ease-soft), background-color .4s var(--ease-soft); }
+  .cards-page .extra-search:hover .premium-list li { border-color: var(--spark); }
+}
+@media (prefers-reduced-motion: reduce) { .cards-page .extra-search::after, .cards-page .extra-search .premium-list li { transition: none; } }
+
+/* 2026-11-30 (Krishna: Growth beside the AI search check on bigger screens): from 70rem up the text column spans two
+   rows, the lists sit top right and the Growth line bottom right, level with the AI search check pill. */
+@media (min-width: 70.01rem) {
+  .cards-page .extra-search .extra-search-main { grid-column: 1; grid-row: 1 / span 2; }
+  .cards-page .extra-search .premium-lists-two { grid-column: 2; grid-row: 1; }
+  .cards-page .extra-search .search-growth { grid-column: 2; grid-row: 2; align-self: end; }
+  .cards-page .extra-search .extra-search-foot { grid-row: 3; }
+}
