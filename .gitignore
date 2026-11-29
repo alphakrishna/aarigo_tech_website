@@ -54,3 +54,7 @@ dist/
 .env.*
 .idea/
 .claude/
+
+# 2026-11-29 (GitHub secret alert): Claude working files never go up. A saved YouTube page in here was pushed
+# in a5de128 and set off the alert; the folder also held lead data.
+_claude-scratch/
