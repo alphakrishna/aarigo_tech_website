@@ -1,0 +1,7 @@
+/* 2026-11-30 (Krishna: the reel on its own Insights article): a vertical video in the article column, round corners
+   like the site's cards, never wider than a phone screen so the whole video fits. */
+.post-video { margin: 0 0 var(--space-md); max-width: 22rem; }
+.post-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius-card); background: var(--ink); }
+.post-video figcaption { margin-top: .75rem; font-size: var(--text-sm); color: var(--muted); }
+.legal-body .post-transcript { max-width: 42rem; color: var(--muted-deep); }
+@media (max-width: 40rem) { .post-video { max-width: 100%; } }
