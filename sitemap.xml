@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Only indexable, canonical pages (RFA §5.11). Never the 404 page, archive/ or test pages. Update lastmod when a page changes. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://www.aaurigotech.com/</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://www.aaurigotech.com/</loc><lastmod>2026-11-30</lastmod></url>
   <!-- 2026-11-11: video watch page, with Google's video sitemap details (Krishna: ready for indexing) -->
   <url>
     <loc>https://www.aaurigotech.com/how-we-work</loc>
@@ -30,8 +30,20 @@
   <url><loc>https://www.aaurigotech.com/terms</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://www.aaurigotech.com/accessibility</loc><lastmod>2026-11-03</lastmod></url>
   <!-- 2026-11-16: Insights, the blog -->
-  <url><loc>https://www.aaurigotech.com/insights</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://www.aaurigotech.com/insights</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.aaurigotech.com/website-cost-australia</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://www.aaurigotech.com/website-or-web-app</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://www.aaurigotech.com/broken-button-costs-customers</loc><lastmod>2026-11-30</lastmod></url>
+  <url>
+    <loc>https://www.aaurigotech.com/broken-button-costs-customers</loc>
+    <lastmod>2026-11-30</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.aaurigotech.com/media/video/broken-button-poster.jpg</video:thumbnail_loc>
+      <video:title>Why a broken "Book now" button costs you customers</video:title>
+      <video:description>In the last month we checked more than 6,500 small business websites. A short narrated video on what a broken Book now button costs: the customer who was ready, the paid ad click, and visibility in search and AI assistants, and how the fix works.</video:description>
+      <video:content_loc>https://www.aaurigotech.com/media/video/broken-button-720.mp4</video:content_loc>
+      <video:duration>49</video:duration>
+      <video:publication_date>2026-11-30T09:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
 </urlset>
