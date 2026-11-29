@@ -540,3 +540,37 @@ Landing page card vertical (2026-11-12, Krishna: "make this card more vertical, 
 .cards-page .kind p strong { font-weight: 600; color: var(--ink); }
 .intro-glow .page-lead strong { font-weight: 600; color: var(--on-dark); }
 .section-intro strong { font-weight: 600; color: var(--ink); }
+
+/* 2026-11-30 (Krishna: add the search and AI offer): one full width add-on card under the three, with no photo:
+   name, price and the AI search check on the left, the two lists on the right; stacked below 55rem. */
+.cards-page .extra-search { margin-top: clamp(1.25rem, 2.5vw, 2rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.cards-page .extra-search .extra-search-main { display: grid; gap: 1rem; align-content: start; }
+.cards-page .extra-search .extra-head { flex-direction: column; align-items: flex-start; gap: .25rem; }
+.cards-page .extra-search-start { margin: 0; padding: 1rem 1.25rem; border-radius: 1rem; background: var(--bg); font-size: var(--text-sm); line-height: 1.6; color: var(--muted-deep); }
+.cards-page .extra-search-start .label { display: block; margin-bottom: .25rem; color: var(--spark-deep); }
+.cards-page .extra-search-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-top: 1rem; border-top: var(--rule); }
+.cards-page .extra-search-foot .extra-note { margin: 0; }
+.cards-page .extra-search .premium-list li { font-size: var(--text-sm); }
+@media (max-width: 55rem) {
+  .cards-page .extra-search { grid-template-columns: 1fr; }
+}
+/* 2026-11-30 (Krishna: say exactly what we do): longer, specific points; the lead words in semibold, one size */
+.cards-page .extra-search .premium-list { gap: .625rem; }
+.cards-page .extra-search .premium-list li { line-height: 1.55; }
+.cards-page .extra-search .premium-list strong { font-weight: 600; color: var(--ink); }
+/* 2026-11-30: the line that explains why it is monthly, in the champagne accent */
+.cards-page .extra-search-why { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--spark-deep); }
+/* 2026-11-30 (Krishna: make this section clean): short points at the normal list size, the check box label on its own line */
+.cards-page .extra-search .premium-list li { font-size: var(--text-md); }
+.cards-page .extra-search-start strong { display: block; color: var(--ink); }
+/* 2026-11-30 (Krishna: two tiers, the top easy to say yes to): Starter and Growth side by side, Growth on ink as the featured one */
+.cards-page .search-tiers { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 2vw, 1.25rem); }
+.cards-page .search-tier { display: grid; gap: .25rem; align-content: start; padding: 1.25rem 1.5rem; border-radius: 1rem; background: var(--bg); }
+.cards-page .search-tier p { margin: 0; }
+.cards-page .search-tier-name { font: italic 500 var(--text-lead)/1.2 var(--display); color: var(--ink); }
+.cards-page .search-tier-price { font-size: var(--text-md); font-weight: 600; color: var(--ink); }
+.cards-page .search-tier-text { font-size: var(--text-sm); line-height: 1.55; color: var(--muted-deep); }
+.cards-page .search-tier-up { background: var(--ink); }
+.cards-page .search-tier-up .search-tier-name, .cards-page .search-tier-up .search-tier-price { color: var(--bg); }
+.cards-page .search-tier-up .search-tier-text { color: var(--glow); }
+@media (max-width: 40rem) { .cards-page .search-tiers { grid-template-columns: 1fr; } }

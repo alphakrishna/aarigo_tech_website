@@ -270,12 +270,22 @@ if (speed && window.performance && performance.getEntriesByType) {
 // 2026-10-31 (Krishna: Brand up to 2k): Brand US$1,999, converted the same way; was AUD 1799, AED 4399, GBP 949, USD 1199
 // 2026-11-12 (Krishna: about 20% lower, "the client may compromise on the features but not on the price"; landing page
 // for ads added as an entry offer, not shown on any page until Krishna approves its wording). doc/rate-card-internal.md §3.
+// 2026-11-30 (Krishna: add the search and AI offer): search = Search and AI visibility a month, aicheck = the one off AI search check,
+// carebundle = Care plan + Search and AI visibility together a month (Krishna: 549, the same day).
+// searchgrowth = the Growth tier a month (Krishna: at least 50% under Australian agencies, the top easy to say yes to): A$999, under A$1,000.
+// Set in US$ (399 and 199) and converted by the usual rule (1.5 AUD, 3.67 AED, 0.78 GBP, ending in 99).
 const PRICES = {
+  AUD: { website: 3999, webapp: 19999, mobile: 27999, brand: 2499, care: 449, landing: 1499, search: 599, aicheck: 299, carebundle: 799, searchgrowth: 999 },
+  AED: { website: 9999, webapp: 36999, mobile: 54999, brand: 5499, care: 1099, landing: 3699, search: 1499, aicheck: 749, carebundle: 1999, searchgrowth: 2499 },
+  GBP: { website: 1999, webapp: 7999, mobile: 11999, brand: 1199, care: 249, landing: 799, search: 299, aicheck: 149, carebundle: 429, searchgrowth: 499 },
+  USD: { website: 2699, webapp: 9999, mobile: 14999, brand: 1499, care: 299, landing: 999, search: 399, aicheck: 199, carebundle: 549, searchgrowth: 649 },
+};
+/* was until 2026-11-30 (no search prices):
   AUD: { website: 3999, webapp: 19999, mobile: 27999, brand: 2499, care: 449, landing: 1499 },
   AED: { website: 9999, webapp: 36999, mobile: 54999, brand: 5499, care: 1099, landing: 3699 },
   GBP: { website: 1999, webapp: 7999, mobile: 11999, brand: 1199, care: 249, landing: 799 },
   USD: { website: 2699, webapp: 9999, mobile: 14999, brand: 1499, care: 299, landing: 999 },
-};
+*/
 // was until 2026-11-12:
 // const PRICES = {
 //   AUD: { website: 4999, webapp: 24999, mobile: 34999, brand: 2999, care: 449 },   // website was 6499 until 2026-10-31; brand was 999 until 2026-10-22 (Krishna: Brand US$1,199 with the full brand kit); care was 299 until 2026-10-22 (Krishna: care plan from US$299 a month)
