@@ -1,0 +1,3 @@
+/* 2026-11-29 (Krishna: a feedback form after a call is cancelled): call-feedback.html only.
+   The form reuses the contact form styles (contact.css); this file only sets its width. */
+.feedback-wrap { max-width: 46rem; }

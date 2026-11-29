@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call Feedback | Aaurigo Tech</title>
+  <meta name="description" content="Tell us in a few taps why the call did not suit you, so we can do better.">
+  <meta name="robots" content="noindex"> <!-- 2026-11-29: the call feedback page is only for people who cancelled a call; never indexed, not in the sitemap -->
+  <!-- Header and footer are copies of index.html until the Astro port (WEB-3.2). -->
+
+  <!-- Google Fonts for now; self-host before launch (WEB-4.4). -->
+  <!-- 2026-11-09 (Krishna: fix the Google Fonts request): fonts self-hosted in /fonts/, no request to Google. was until 2026-11-09:
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"> -->
+  <link rel="preload" href="/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/fonts.css">
+
+  <!-- Order matters: tokens → base → components → sections (in page order) -->
+  <!-- Favicon (2026-11-05, Krishna: make the new favicon): the folded A mark from the business card logo, site colours, media/brand/ (the "Aa" monogram before it is in archive/media/brand-aa-2026-11-05/) -->
+  <!-- 2026-11-11 (Krishna: favicon in Google Search): Google wants a square PNG or ICO larger than 48 px and does not list SVG, so a 192 px PNG comes first, at the site root next to favicon.ico -->
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/media/brand/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/media/brand/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)"> <!-- 2026-11-05 (Krishna: one for the dark background): browsers in dark mode show the dark favicon -->
+  <link rel="apple-touch-icon" href="/media/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/sections/header.css">
+  <link rel="stylesheet" href="/styles/sections/contact.css">
+  <link rel="stylesheet" href="/styles/sections/feedback.css">
+  <link rel="stylesheet" href="/styles/sections/footer.css">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="/scripts/site.js" defer></script>
+</head>
+<body>
+  <!-- 2026-11-29 (Krishna: a feedback form after a call is cancelled): Krishna sends this link in a short email when a discovery call is cancelled. Sent by Web3Forms to hello@, like the contact form. Header and footer copied from 404.html. -->
+  <!-- [PLACEHOLDER] Every href="#" Book a call link becomes the booking page (WEB-14.8.6). -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- 1. Announcement bar (home.md §1) -->
+  <div class="announce">
+    <div class="container">
+      <!-- was until 2026-10-13:
+      <p>Now booking new projects. Talk to us in as little as 30 minutes.
+        <a href="/book" data-book target="_blank" rel="noopener">Book a call <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+      -->
+      <p class="announce-inner">
+        <span class="announce-label label label-accent"><span class="announce-dot" aria-hidden="true"></span>Now booking</span>
+        <span class="announce-text">Talk to us in as little as 30 minutes.</span>
+        <a href="/book" data-book target="_blank" rel="noopener">Book a call <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Site header (WEB-5) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">Aaurigo Tech</a>
+      <nav aria-label="Main">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="sr-only">Menu</span><span class="burger" aria-hidden="true"><span></span><span></span><span></span></span></button> <!-- 2026-11-04 (Krishna: a burger menu instead of the Menu button); was: [button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"]Menu[/button] -->
+        <ul class="nav-list list-plain" id="main-menu">
+          <li><a href="/services.html">Services</a></li>
+          <li><a href="/work.html">Work</a></li>
+          <li><a href="/insights.html">Insights</a></li> <!-- 2026-11-16 (Krishna: Insights in the burger menu and the nav bar) -->
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="/book" data-book target="_blank" rel="noopener">
+        Book a call<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </header>
+
+    <main id="main">
+
+    <section class="page-intro intro-glow">
+      <div class="container reveal">
+        <h1 class="page-title">Sorry we missed you. <em>Help us do better.</em></h1>
+        <p class="page-lead">It takes less than a minute, and every answer helps us make the next call more useful.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Call feedback form">
+      <div class="container feedback-wrap">
+        <div class="contact-option contact-write">
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="post" data-web3forms
+                data-sending="Sending your feedback…" data-success="Thank you. This really helps us, and we read every answer.">
+            <input type="hidden" name="access_key" value="a77c5cd0-b9ae-411d-a322-4763d78538ba">
+            <input type="hidden" name="subject" value="Call feedback from aaurigotech.com">
+            <input type="hidden" name="from_name" value="Aaurigo Tech call feedback">
+            <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"> <!-- spam trap: people never see it, bots tick it -->
+
+            <fieldset class="form-group">
+              <legend class="form-legend"><span class="form-step">01</span> What made you cancel?</legend>
+              <div class="choices" data-pick-one="Please pick the answer that fits best.">
+                <label class="choice"><input type="radio" name="reason" value="The time no longer suited me"> The time no longer suited me</label>
+                <label class="choice"><input type="radio" name="reason" value="I found someone else to help"> I found someone else to help</label>
+                <label class="choice"><input type="radio" name="reason" value="I sorted it out myself"> I sorted it out myself</label>
+                <label class="choice"><input type="radio" name="reason" value="Not the right time for my business"> Not the right time for my business</label>
+                <label class="choice"><input type="radio" name="reason" value="I wasn't sure what the call would cover"> I wasn't sure what the call would cover</label>
+                <label class="choice"><input type="radio" name="reason" value="Something else"> Something else</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-group">
+              <legend class="form-legend"><span class="form-step">02</span> Would you like another time?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="rebook" value="Yes, I'd like to rebook"> Yes, I'd like to rebook</label>
+                <label class="choice"><input type="radio" name="rebook" value="Maybe later"> Maybe later</label>
+                <label class="choice"><input type="radio" name="rebook" value="No, thank you"> No, thank you</label>
+              </div>
+              <p class="form-note">Ready now? <a href="/book" data-book target="_blank" rel="noopener">Pick a new time<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+            </fieldset>
+
+            <fieldset class="form-group">
+              <legend class="form-legend"><span class="form-step">03</span> Your remarks <span class="field-hint">(optional)</span></legend> <!-- 2026-11-29 (Krishna: a place to write a remark); was: Anything else? -->
+              <div class="field"><label class="field-label" for="f-more">Anything you'd like to tell us, good or bad?</label><textarea class="field-input" id="f-more" name="message" rows="5" placeholder="Write as much or as little as you like"></textarea></div>
+              <div class="field"><label class="field-label" for="f-email">Your email <span class="field-hint">(optional, only if you'd like a reply)</span></label><input class="field-input" id="f-email" name="email" type="email" autocomplete="email"></div>
+            </fieldset>
+
+            <div class="form-send">
+              <button class="btn btn-primary" type="submit">Send feedback <span class="arrow" aria-hidden="true">→</span></button>
+              <p class="form-note">We only use your answers to improve our calls. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 13. Footer (home.md §13, WEB-5.7). No Client login link until BIZ-3.10. -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Aaurigo Tech</p>
+          <p class="footer-tagline">Launch fast. Learn faster. Grow smarter.</p>
+          <p class="footer-email"><a href="mailto:hello@aaurigotech.com">hello@aaurigotech.com</a></p> <!-- 2026-11-06 (Krishna: the Zoho aliases are live) -->
+          <p class="footer-social"><a href="https://www.linkedin.com/company/aaurigo-tech/" target="_blank" rel="noopener me"><svg class="footer-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p> <!-- 2026-11-08 (Krishna: LinkedIn company page live; icon added the same day) -->
+        </div>
+        <nav aria-labelledby="footer-nav">
+          <p class="footer-heading label" id="footer-nav">Navigate</p>
+          <ul class="footer-links list-plain">
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/work.html">Work</a></li>
+            <li><a href="/insights.html">Insights</a></li> <!-- 2026-11-16: the blog -->
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-work">
+          <p class="footer-heading label" id="footer-work">Work with us</p>
+          <ul class="footer-links list-plain">
+            <li><a href="/websites.html">Websites</a> <!-- was until 2026-10-31 (Krishna: a page for each service): services.html#web-development --></li>
+            <li><a href="/web-apps.html">Web apps</a> <!-- was until 2026-10-31 (Krishna: a page for each service): services.html#web-applications --></li>
+            <!-- was until 2026-10-21 (Krishna: brand combined with every service, not its own option): [li][a href="/services.html#brand"]Brand[/a][/li] -->
+            <li><a href="/mobile-apps.html">Mobile apps</a> <!-- was until 2026-10-31 (Krishna: a page for each service): services.html#mobile-apps --></li> <!-- was until 2026-10-14: Web Development · Web Applications · Mobile Apps -->
+            <li><a href="/book" data-book target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </nav>
+        <div class="footer-news">
+          <p class="footer-heading label">Newsletter</p>
+          <p>Short notes on building and launching faster. One email a month.</p>
+          <!-- Posts to Zoho Campaigns once NEWS-1.11 is set up. -->
+          <!-- 2026-11-09 (Krishna: newsletter on Zoho Campaigns): posts to the Website newsletter list; was [form action="#" method="post"] with name="email" -->
+          <form action="/api/subscribe" method="post" data-zoho-signup> <!-- 2026-11-09: through our Cloudflare function to Zoho (Zoho dropped sign ups posted straight to its form); was action="https://zgp4-zgp4.maillist-manage.in/weboptin.zc" -->
+            <input type="hidden" name="page" value="404">
+            <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off"> <!-- spam trap: people never see it, bots tick it -->
+            <div class="field">
+              <label class="field-label" for="news-email">Your email address</label>
+              <div class="form-row">
+                <input class="field-input" id="news-email" name="email" type="email" autocomplete="email" required>
+                <button class="btn btn-primary" type="submit">Join</button>
+              </div>
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Aaurigo Tech. All rights reserved.</p>
+        <ul class="list-plain" aria-label="Legal">
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+          <li><a href="/accessibility.html">Accessibility Statement</a></li>
+        </ul>
+        <!-- [PLACEHOLDER] Social links (LinkedIn, Instagram, GitHub, X) once WEB-1.4 is done. -->
+      </div>
+      <p class="footer-mark" aria-hidden="true">Aaurigo Tech</p> <!-- 2026-10-25 (Krishna: polish): the name set large and quiet as the closing moment; decorative, the brand is already named above -->
+    </div>
+  </footer>
+</body>
+</html>
