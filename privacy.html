@@ -106,6 +106,7 @@
           <ol class="list-plain">
             <li><a href="#who">Who we are</a></li>
             <li><a href="#collect">What we collect and why</a></li>
+            <li><a href="#cookies">Cookies and analytics</a></li>
             <li><a href="#helpers">Who helps us</a></li>
             <li><a href="#keep">How long we keep it</a></li>
             <li><a href="#rights">Your rights</a></li>
@@ -115,7 +116,8 @@
         </nav>
         <div class="legal-body">
           <p class="legal-updated">Last updated: <span class="placeholder">[PLACEHOLDER date]</span></p>
-          <p class="legal-summary">In short: no tracking cookies, no advertising pixels and no selling of data. We use your details only to reply to you and to send what you asked for.</p>
+          <!-- was until 2026-11-30 (Krishna: analytics and tracking on the site): [p class="legal-summary"]In short: no tracking cookies, no advertising pixels and no selling of data. We use your details only to reply to you and to send what you asked for.[/p] -->
+          <p class="legal-summary">In short: no advertising cookies or pixels, and no selling of data. Analytics cookies only if you accept them. We use your details only to reply to you and to send what you asked for.</p>
 
           <h2 id="who">Who we are</h2>
           <!-- was until 2026-11-09: [p]Aaurigo Tech [span class="placeholder"][PLACEHOLDER legal entity name][/span], [span class="placeholder"][PLACEHOLDER postal address][/span].[/p] -->
@@ -130,18 +132,31 @@
                 <tr><td data-label="When you">Send the form on our Contact page</td><td data-label="We collect">Name, email, business name, where your business is based, project details, add-ons, how you found us, message</td> <!-- was until 2026-11-07: Name, email, company, project details, message --><td data-label="Why">To reply and prepare a quote</td><td data-label="Our legal basis">Steps you asked for before a contract</td></tr>
                 <tr><td data-label="When you">Book a call</td><td data-label="We collect">Name, email, company or website, your answers, the call time</td><td data-label="Why">To hold the call</td><td data-label="Our legal basis">Steps you asked for before a contract</td></tr>
                 <tr><td data-label="When you">Sign up for the newsletter or the free guide</td><td data-label="We collect">Email address, and your first name if you give it</td><td data-label="Why">To send what you asked for</td><td data-label="Our legal basis">Your consent, which you can withdraw at any time</td></tr>
-                <tr><td data-label="When you">Visit the website</td><td data-label="We collect">No personal data. Our analytics count visits without cookies or tracking</td><td data-label="Why">To see which pages help visitors</td><td data-label="Our legal basis">Not personal data</td></tr>
+                <!-- was until 2026-11-30: [tr][td]Visit the website[/td][td]No personal data. Our analytics count visits without cookies or tracking[/td][td]To see which pages help visitors[/td][td]Not personal data[/td][/tr] -->
+                <tr><td data-label="When you">Visit the website</td><td data-label="We collect">No personal data. Cloudflare counts visits without cookies</td><td data-label="Why">To see which pages help visitors</td><td data-label="Our legal basis">Not personal data</td></tr>
+                <tr><td data-label="When you">Accept analytics cookies</td><td data-label="We collect">The pages you visit, how you arrived, your approximate location (city), your device and browser, and actions such as booking a call or sending a form, through Google Analytics cookies</td><td data-label="Why">To learn which pages and sources help visitors and bring enquiries</td><td data-label="Our legal basis">Your consent, which you can withdraw at any time</td></tr>
                 <tr><td data-label="When you">Receive an email from us about our services</td><td data-label="We collect">Your business contact details, from your public business listings and website</td><td data-label="Why">To offer services that are relevant to your business</td><td data-label="Our legal basis">Our legitimate interest in offering services to businesses</td></tr>
               </tbody>
             </table>
           </div>
+          <!-- was until 2026-11-30: [p]We don't use advertising cookies or tracking pixels, and we never sell or rent your data.[/p] -->
           <p>We don't use advertising cookies or tracking pixels, and we never sell or rent your data.</p>
+
+          <h2 id="cookies">Cookies and analytics</h2>
+          <p>We use two kinds of analytics:</p>
+          <ul>
+            <li><strong>Cloudflare Web Analytics</strong> counts visits for everyone. It uses no cookies and doesn't identify you.</li>
+            <li><strong>Google Analytics</strong> runs only if you tap Accept on our cookie bar. It sets cookies named <code>_ga</code> and <code>_ga_</code> followed by an ID, which last up to 2 years, so we can see how visitors use the site. We switch off Google's advertising features, so this data is never used for ads.</li>
+          </ul>
+          <p>If you tap Decline, Google Analytics never loads and no analytics cookie is set. We remember your choice in your browser (not a cookie) for 12 months.</p>
+          <p>You can change your mind at any time: <button type="button" class="btn-link" data-cookie-settings>Cookie settings</button>. The same link is at the bottom of every page.</p>
 
           <h2 id="helpers">Who helps us</h2>
           <p>We use a small number of trusted providers. They handle your data only on our instructions:</p>
           <ul>
             <li><strong>Zoho</strong>: our business email, booking calls and the newsletter</li> <!-- was until 2026-11-08: our business email and the newsletter -->
-            <li><strong>Google</strong>: booking calls and holding video calls</li>
+            <!-- was until 2026-11-30: [li][strong]Google[/strong]: booking calls and holding video calls[/li] -->
+            <li><strong>Google</strong>: booking calls, holding video calls, and Google Analytics if you accept analytics cookies</li>
             <li><strong>Cloudflare</strong>: hosting, analytics without cookies, and spam protection</li>
             <li><strong>Web3Forms</strong>: delivers the Contact page form to our inbox</li> <!-- was until 2026-11-09: [li][strong]Web3Forms[/strong]: delivers the Contact page form and newsletter sign ups on our Home page to our inbox[/li] (newsletter moved to Zoho Campaigns the same day) --> <!-- was until 2026-11-07: [PLACEHOLDER form service] -->
           </ul>
@@ -152,6 +167,7 @@
             <li>Enquiries and bookings that don't become a project: <strong>12 months</strong>.</li>
             <li>Client records: for the length of the project, then as long as tax and legal rules require (<span class="placeholder">[PLACEHOLDER years]</span>).</li>
             <li>Newsletter: until you unsubscribe.</li>
+            <li>Google Analytics data: <strong>14 months</strong>, then Google deletes it.</li>
             <li>Business contact details used to offer our services: <strong>6 months</strong> if unused, otherwise 12 months after we last contacted you.</li>
             <li>If you ask us not to contact you, we keep only your email address on a "do not contact" list, so we never email you again.</li>
           </ul>

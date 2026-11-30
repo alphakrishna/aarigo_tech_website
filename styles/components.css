@@ -207,3 +207,25 @@
 /* 2026-11-30: some cards give every child "position: relative" (for example .tag > *:not(.label) on Home), which made
    the light take up space and the featured card 17 px taller. This more specific rule keeps it an overlay everywhere. */
 .has-hover-light > span.hover-light { position: absolute; inset: 0; z-index: 0; margin: 0; }
+
+/* 2026-11-30 (Krishna: analytics and tracking on the site): the cookie consent bar for Google Analytics, added by site.js
+   only while no choice is saved (or when "Cookie settings" is tapped). A small white card at the bottom left, Accept and
+   Decline the same size, so declining is as easy as accepting. No box-shadow; a hairline border on the stone page. */
+.consent-bar { position: fixed; z-index: 60; left: var(--gutter); right: var(--gutter); bottom: var(--gutter);
+  display: grid; gap: .875rem; max-width: 30rem; padding: 1.125rem 1.25rem;
+  border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); color: var(--ink); }
+.consent-bar[hidden] { display: none; }
+.consent-text { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--muted-deep); }
+.consent-text a { color: var(--primary); }
+.consent-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+.consent-actions .btn { min-width: 6.5rem; justify-content: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .consent-bar:not([hidden]) { animation: consent-in .5s var(--ease-soft); }
+}
+@keyframes consent-in { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+/* "Cookie settings" in the footer legal list: a button that looks like the links beside it */
+.footer-cookie { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.footer-cookie:hover { text-decoration: underline; }
+/* 2026-11-30: .btn-link used on a button (Cookie settings in the Privacy Policy): drop the browser's button look */
+button.btn-link { padding: 0; border: 0; background-color: transparent; font: inherit; font-weight: 600; color: var(--primary);
+  cursor: pointer; }

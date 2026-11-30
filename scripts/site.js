@@ -462,6 +462,7 @@ document.querySelectorAll("form[data-web3forms]").forEach((form) => {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error(data.message || "Send failed");
       form.reset();
+      window.aaTrack?.("generate_lead", { form: "contact" });   // 2026-11-30: analytics event, sent only after consent
       status.textContent = form.dataset.success || "Thank you. Your message is with us, and Krishna will reply within one business day.";
     } catch (err) {
       status.classList.add("is-error");
@@ -588,6 +589,7 @@ document.querySelectorAll("form[data-zoho-signup]").forEach((form) => {
       if (!res.ok) await signupFallback(data);   // Zoho keys not set or Zoho down: the sign up comes to hello@ instead
       form.reset();
       status.textContent = "";   // 2026-11-09: the pop up says it now (was the same words on one line)
+      window.aaTrack?.("sign_up", { method: "newsletter" });   // 2026-11-30: analytics event, sent only after consent
       showThanks(form);
     } catch (err) {
       status.classList.add("is-error");
@@ -791,5 +793,107 @@ document.querySelectorAll(".extra-search").forEach((card) => {
       el.style.setProperty("--mx", `${e.clientX - r.left}px`);
       el.style.setProperty("--my", `${e.clientY - r.top}px`);
     });
+  });
+})();
+
+// ---------- Analytics: Google Analytics 4 only after consent (2026-11-30, Krishna: we need analytics and tracking) ----------
+// Cloudflare Web Analytics (no cookies) counts every visit; it is switched on in the Cloudflare dashboard, no code here.
+// Google Analytics loads only after a visitor taps Accept on the consent bar. Decline (or no choice yet) means no Google
+// script, no cookie, nothing sent. The choice is kept in this browser for 12 months, then asked again. "Cookie settings"
+// in every footer (and any [data-cookie-settings] button) opens the bar again. Google signals and ad personalisation off.
+// Events: book_call_click, generate_lead (enquiry form sent), sign_up (newsletter), email_click. Styles: components.css.
+// Until GA_ID is set nothing shows and nothing loads.
+// was until 2026-11-30: const GA_ID = "";
+const GA_ID = "G-FY2DC0LM3J";   // Google Analytics 4, property "Aaurigo Tech website", stream 16448910000 (2026-11-30)
+const CONSENT_KEY = "aa-analytics-consent";
+const CONSENT_DAYS = 365;
+window.aaTrack = function () {};   // the forms call this; it only sends after consent
+(function () {
+  if (!GA_ID) return;
+  const read = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem(CONSENT_KEY) || "null");
+      if (v && Date.now() - v.at < CONSENT_DAYS * 864e5) return v.choice;
+    } catch (e) { /* storage blocked: ask each visit */ }
+    return null;
+  };
+  const save = (choice) => {
+    try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ choice, at: Date.now() })); } catch (e) { /* fine */ }
+  };
+  let loaded = false;
+  function loadGA() {
+    if (loaded) return;
+    loaded = true;
+    window["ga-disable-" + GA_ID] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied",
+      ad_personalization: "denied" });
+    gtag("js", new Date());
+    gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+    document.head.appendChild(s);
+    window.aaTrack = (name, params) => gtag("event", name, Object.assign({ page_path: location.pathname }, params || {}));
+  }
+  function stopGA() {
+    window["ga-disable-" + GA_ID] = true;
+    window.aaTrack = function () {};
+    // remove the Google Analytics cookies this site set (_ga and _ga_<id>)
+    document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+      [location.hostname, "." + location.hostname.replace(/^www\./, "")].forEach((d) => {
+        document.cookie = n + "=; Max-Age=0; path=/; domain=" + d;
+      });
+      document.cookie = n + "=; Max-Age=0; path=/";
+    });
+  }
+
+  let bar = null;
+  function showBar() {
+    if (!bar) {
+      bar = document.createElement("section");
+      bar.className = "consent-bar";
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "Cookie choice");
+      bar.innerHTML = `<p class="consent-text">May we use analytics cookies to see how visitors use this site? They help us
+        improve it. Never used for ads. <a href="privacy.html#cookies">Read more</a></p>
+        <div class="consent-actions">
+          <button class="btn btn-ghost btn-sm" type="button" data-consent="denied">Decline</button>
+          <button class="btn btn-primary btn-sm" type="button" data-consent="granted">Accept</button>
+        </div>`;
+      bar.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-consent]");
+        if (!b) return;
+        const choice = b.dataset.consent;
+        save(choice);
+        if (choice === "granted") loadGA(); else stopGA();
+        bar.hidden = true;
+      });
+      document.body.appendChild(bar);
+    }
+    bar.hidden = false;
+  }
+
+  // "Cookie settings" next to Privacy Policy in every footer
+  document.querySelectorAll('.site-footer a[href$="privacy.html"]').forEach((a) => {
+    const li = a.closest("li");
+    if (!li || li.parentNode.querySelector("[data-cookie-settings]")) return;
+    const item = document.createElement("li");
+    item.innerHTML = '<button type="button" class="footer-cookie" data-cookie-settings>Cookie settings</button>';
+    li.after(item);
+  });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-cookie-settings]")) showBar(); });
+
+  const choice = read();
+  if (choice === "granted") loadGA();
+  else if (choice === null) showBar();
+
+  // events (each sends only after consent, through aaTrack)
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    if (a.matches("[data-book]")) window.aaTrack("book_call_click", { link_text: a.textContent.trim().slice(0, 60) });
+    else if (a.href.startsWith("mailto:")) window.aaTrack("email_click", { email_to: a.href.slice(7).split("?")[0] });
   });
 })();
